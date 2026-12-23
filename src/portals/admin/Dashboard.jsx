@@ -3,6 +3,7 @@ import patients from '../../data/patients.json';
 import appointments from '../../data/appointments.json';
 import beds from '../../data/beds.json';
 import bills from '../../data/bills.json';
+import DemoClockControl from './DemoClockControl.jsx';
 
 /**
  * Admin Dashboard — FR-A7.
@@ -45,7 +46,11 @@ export default function AdminDashboard() {
         ))}
       </div>
 
-      <p className="mt-10 text-sm text-slate-500">
+      <div className="mt-10">
+        <DemoClockControl />
+      </div>
+
+      <p className="mt-6 text-sm text-slate-500">
         Other admin screens will plug in under <code>/admin/*</code> as they are built.
       </p>
     </div>

@@ -1,0 +1,8 @@
+[
+  { "id": "med_1", "name": "Amoxicillin 500 mg", "price": 350, "stock": 120 },
+  { "id": "med_2", "name": "Atorvastatin 10 mg", "price": 420, "stock": 80 },
+  { "id": "med_3", "name": "Metformin 500 mg",   "price": 220, "stock": 0 },
+  { "id": "med_4", "name": "Ibuprofen 400 mg",   "price": 150, "stock": 200 },
+  { "id": "med_5", "name": "Enalapril 5 mg",     "price": 300, "stock": 60 },
+  { "id": "med_6", "name": "Aspirin 75 mg",      "price": 90,  "stock": 500 }
+]
