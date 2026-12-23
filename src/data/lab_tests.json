@@ -1,0 +1,5 @@
+[
+  { "id": "lab_1", "patientId": "u_pat_1", "doctorId": "u_doc_1", "testName": "Blood Glucose (Fasting)", "unit": "mg/dL", "refLow": 70,  "refHigh": 100, "status": "Ordered",    "orderedAt": "2026-12-22T09:00:00Z" },
+  { "id": "lab_2", "patientId": "u_pat_2", "doctorId": "u_doc_2", "testName": "Serum Creatinine",         "unit": "mg/dL", "refLow": 0.6, "refHigh": 1.3, "status": "Collected",  "orderedAt": "2026-12-23T08:30:00Z" },
+  { "id": "lab_3", "patientId": "u_pat_1", "doctorId": "u_doc_1", "testName": "Hemoglobin",               "unit": "g/dL",  "refLow": 13,  "refHigh": 17,  "status": "Processing", "orderedAt": "2026-12-23T10:15:00Z" }
+]
