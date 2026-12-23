@@ -23,6 +23,13 @@ import InsurancePage        from './portals/patient/InsurancePage.jsx';
 import PharmacyLogin        from './portals/pharmacy/LoginPage.jsx';
 import DispenseQueue        from './portals/pharmacy/DispenseQueue.jsx';
 
+import FrontDeskLogin       from './portals/frontdesk/LoginPage.jsx';
+import FrontDeskLayout      from './portals/frontdesk/FrontDeskLayout.jsx';
+import WalkInQueue          from './portals/frontdesk/WalkInQueue.jsx';
+import AdmissionFlow        from './portals/frontdesk/AdmissionFlow.jsx';
+import DischargeFlow        from './portals/frontdesk/DischargeFlow.jsx';
+import InsuranceProcessing  from './portals/frontdesk/InsuranceProcessing.jsx';
+
 // Make sure the EventBus observers wake up at app boot.
 import './services/NotificationService.js';
 
@@ -120,8 +127,24 @@ export default function App() {
         }
       />
 
-      {/* Other portals — stub */}
-      <Route path="/frontdesk/*" element={<PortalStub name="Front Desk" owner="Roha Ali" />} />
+      {/* FRONT DESK — Roha */}
+      <Route path="/frontdesk/login" element={<FrontDeskLogin />} />
+      <Route
+        path="/frontdesk/*"
+        element={
+          <RoleGuard allow="frontdesk" loginPath="/frontdesk/login">
+            <FrontDeskLayout>
+              <Routes>
+                <Route path="queue"      element={<WalkInQueue />} />
+                <Route path="admit"      element={<AdmissionFlow />} />
+                <Route path="discharge"  element={<DischargeFlow />} />
+                <Route path="insurance"  element={<InsuranceProcessing />} />
+                <Route path="*"          element={<Navigate to="queue" replace />} />
+              </Routes>
+            </FrontDeskLayout>
+          </RoleGuard>
+        }
+      />
     </Routes>
   );
 }
