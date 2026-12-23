@@ -13,6 +13,13 @@ import PrescriptionWriter  from './portals/doctor/PrescriptionWriter.jsx';
 import LabLogin   from './portals/lab/LoginPage.jsx';
 import LabQueue   from './portals/lab/LabQueue.jsx';
 
+import PatientLayout        from './portals/patient/PatientLayout.jsx';
+import PatientLogin         from './portals/patient/LoginPage.jsx';
+import BookAppointment      from './portals/patient/BookAppointment.jsx';
+import BillsPage            from './portals/patient/BillsPage.jsx';
+import NotificationsPage    from './portals/patient/NotificationsPage.jsx';
+import InsurancePage        from './portals/patient/InsurancePage.jsx';
+
 // Make sure the EventBus observers wake up at app boot.
 import './services/NotificationService.js';
 
@@ -76,11 +83,42 @@ export default function App() {
         }
       />
 
+      {/* PATIENT — Safdar */}
+      <Route path="/patient/login" element={<PatientLogin />} />
+      <Route
+        path="/patient/*"
+        element={
+          <RoleGuard allow="patient" loginPath="/patient/login">
+            <PatientLayout>
+              <Routes>
+                <Route path="home"           element={<PatientHome />} />
+                <Route path="book"           element={<BookAppointment />} />
+                <Route path="bills"          element={<BillsPage />} />
+                <Route path="notifications"  element={<NotificationsPage />} />
+                <Route path="insurance"      element={<InsurancePage />} />
+                <Route path="*"              element={<Navigate to="home" replace />} />
+              </Routes>
+            </PatientLayout>
+          </RoleGuard>
+        }
+      />
+
       {/* Other portals — stubs until their owners commit */}
-      <Route path="/patient/*"   element={<PortalStub name="Patient"    owner="Abdullah Safdar" />} />
       <Route path="/pharmacy/*"  element={<PortalStub name="Pharmacy"   owner="Abdullah Bhatti" />} />
       <Route path="/frontdesk/*" element={<PortalStub name="Front Desk" owner="Roha Ali" />} />
     </Routes>
+  );
+}
+
+function PatientHome() {
+  return (
+    <div>
+      <h1 className="text-2xl font-bold text-slate-800 mb-3">Welcome</h1>
+      <p className="text-slate-600">
+        Use the sidebar to book an appointment, view your prescriptions,
+        bills, insurance claims, or notifications.
+      </p>
+    </div>
   );
 }
 
