@@ -1,21 +1,35 @@
 import { Routes, Route, Navigate, Link } from 'react-router-dom';
 import RoleGuard from './components/auth/RoleGuard.jsx';
-import AdminLayout from './portals/admin/AdminLayout.jsx';
-import AdminLogin from './portals/admin/LoginPage.jsx';
-import AdminDashboard from './portals/admin/Dashboard.jsx';
+
+import AdminLayout     from './portals/admin/AdminLayout.jsx';
+import AdminLogin      from './portals/admin/LoginPage.jsx';
+import AdminDashboard  from './portals/admin/Dashboard.jsx';
+
+import DoctorLayout        from './portals/doctor/DoctorLayout.jsx';
+import DoctorLogin         from './portals/doctor/LoginPage.jsx';
+import SchedulePage        from './portals/doctor/SchedulePage.jsx';
+import PrescriptionWriter  from './portals/doctor/PrescriptionWriter.jsx';
+
+import LabLogin   from './portals/lab/LoginPage.jsx';
+import LabQueue   from './portals/lab/LabQueue.jsx';
+
+// Make sure the EventBus observers wake up at app boot.
+import './services/NotificationService.js';
 
 /**
  * Root router for MediCore.
  * Each portal lives under its own route tree and is protected by <RoleGuard>.
- * Other portals will be plugged in by their respective owners:
- *   - Doctor + Laboratory  → Abdul Raffay
- *   - Patient + Insurance  → Abdullah Safdar
- *   - Pharmacy             → Abdullah Bhatti
+ *   - Admin + Front Desk     → Roha Ali (@rohaali4220)
+ *   - Doctor + Laboratory    → Abdul Raffay (@f2024-1150-byte)
+ *   - Patient + Insurance    → Abdullah Safdar (@abdullah1096)
+ *   - Pharmacy + Dispense    → Abdullah Bhatti (@abd781-f)
  */
 export default function App() {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
+
+      {/* ADMIN — Roha */}
       <Route path="/admin/login" element={<AdminLogin />} />
       <Route
         path="/admin/*"
@@ -30,11 +44,41 @@ export default function App() {
           </RoleGuard>
         }
       />
-      {/* Placeholder stubs for teammates — each owner replaces these. */}
-      <Route path="/doctor/*"    element={<PortalStub name="Doctor"     owner="Abdul Raffay" />} />
+
+      {/* DOCTOR — Raffay */}
+      <Route path="/doctor/login" element={<DoctorLogin />} />
+      <Route
+        path="/doctor/*"
+        element={
+          <RoleGuard allow="doctor" loginPath="/doctor/login">
+            <DoctorLayout>
+              <Routes>
+                <Route path="schedule"       element={<SchedulePage />} />
+                <Route path="prescriptions"  element={<PrescriptionWriter />} />
+                <Route path="*"              element={<Navigate to="schedule" replace />} />
+              </Routes>
+            </DoctorLayout>
+          </RoleGuard>
+        }
+      />
+
+      {/* LAB — Raffay */}
+      <Route path="/lab/login" element={<LabLogin />} />
+      <Route
+        path="/lab/*"
+        element={
+          <RoleGuard allow="lab" loginPath="/lab/login">
+            <Routes>
+              <Route path="queue" element={<LabQueue />} />
+              <Route path="*"     element={<Navigate to="queue" replace />} />
+            </Routes>
+          </RoleGuard>
+        }
+      />
+
+      {/* Other portals — stubs until their owners commit */}
       <Route path="/patient/*"   element={<PortalStub name="Patient"    owner="Abdullah Safdar" />} />
       <Route path="/pharmacy/*"  element={<PortalStub name="Pharmacy"   owner="Abdullah Bhatti" />} />
-      <Route path="/lab/*"       element={<PortalStub name="Laboratory" owner="Abdul Raffay" />} />
       <Route path="/frontdesk/*" element={<PortalStub name="Front Desk" owner="Roha Ali" />} />
     </Routes>
   );
@@ -55,11 +99,8 @@ function Home() {
       <p className="text-slate-600 mb-8">Hospital Management System — CS-414 (Fall 2026)</p>
       <div className="grid grid-cols-2 md:grid-cols-3 gap-4 max-w-4xl">
         {portals.map((p) => (
-          <Link
-            key={p.path}
-            to={p.path}
-            className="p-6 bg-white rounded-xl shadow hover:shadow-lg transition border border-slate-200"
-          >
+          <Link key={p.path} to={p.path}
+            className="p-6 bg-white rounded-xl shadow hover:shadow-lg transition border border-slate-200">
             <div className="text-xl font-semibold text-brand-600">{p.label}</div>
             <div className="text-sm text-slate-500 mt-1">Owner: {p.owner}</div>
           </Link>
