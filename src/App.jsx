@@ -15,6 +15,10 @@ import DoctorLayout        from './portals/doctor/DoctorLayout.jsx';
 import DoctorLogin         from './portals/doctor/LoginPage.jsx';
 import SchedulePage        from './portals/doctor/SchedulePage.jsx';
 import PrescriptionWriter  from './portals/doctor/PrescriptionWriter.jsx';
+import LeavePage           from './portals/doctor/LeavePage.jsx';
+import MyPatients          from './portals/doctor/MyPatients.jsx';
+import ConsultationNotes   from './portals/doctor/ConsultationNotes.jsx';
+import DoctorNotifications from './portals/doctor/DoctorNotifications.jsx';
 
 import LabLogin   from './portals/lab/LoginPage.jsx';
 import LabQueue   from './portals/lab/LabQueue.jsx';
@@ -88,7 +92,11 @@ export default function App() {
             <DoctorLayout>
               <Routes>
                 <Route path="schedule"       element={<SchedulePage />} />
+                <Route path="leave"          element={<LeavePage />} />
+                <Route path="patients"       element={<MyPatients />} />
                 <Route path="prescriptions"  element={<PrescriptionWriter />} />
+                <Route path="notes"          element={<ConsultationNotes />} />
+                <Route path="notifications"  element={<DoctorNotifications />} />
                 <Route path="*"              element={<Navigate to="schedule" replace />} />
               </Routes>
             </DoctorLayout>

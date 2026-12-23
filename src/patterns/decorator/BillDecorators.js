@@ -30,7 +30,10 @@ class BillDecorator {
   constructor(inner) { this.inner = inner; }
   get patientId() { return this.inner.patientId; }
   _add(label, amount) {
-    this.inner.lines.push({ label, amount });
+    // Walk through nested decorators to the innermost BaseBill.
+    let node = this.inner;
+    while (node && !node.lines && node.inner) node = node.inner;
+    (node.lines ||= []).push({ label, amount });
     return this;
   }
   totals() { return this.inner.totals(); }
