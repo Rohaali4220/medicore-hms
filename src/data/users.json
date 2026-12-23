@@ -1,0 +1,10 @@
+[
+  { "id": "u_admin_1", "username": "admin",      "password": "admin123",    "role": "admin",     "name": "Hospital Administrator" },
+  { "id": "u_doc_1",   "username": "drhassan",   "password": "doctor123",   "role": "doctor",    "name": "Dr. Hassan Khan",   "departmentId": "dept_card", "fee": 2500 },
+  { "id": "u_doc_2",   "username": "drayesha",   "password": "doctor123",   "role": "doctor",    "name": "Dr. Ayesha Malik",  "departmentId": "dept_orth", "fee": 3000 },
+  { "id": "u_pat_1",   "username": "ali",        "password": "patient123",  "role": "patient",   "name": "Ali Raza" },
+  { "id": "u_pat_2",   "username": "sara",       "password": "patient123",  "role": "patient",   "name": "Sara Ahmed" },
+  { "id": "u_pha_1",   "username": "pharma",     "password": "pharma123",   "role": "pharmacy",  "name": "Usman Shah" },
+  { "id": "u_lab_1",   "username": "labtech",    "password": "lab123",      "role": "lab",       "name": "Zainab Noor" },
+  { "id": "u_fd_1",    "username": "frontdesk",  "password": "front123",    "role": "frontdesk", "name": "Imran Malik" }
+]

@@ -1,0 +1,4 @@
+[
+  { "id": "u_doc_1", "name": "Dr. Hassan Khan",  "specialization": "Cardiology",  "departmentId": "dept_card", "fee": 2500, "contact": "+92 300 1111111", "hours": { "mon": "09:00-13:00", "wed": "09:00-13:00", "fri": "09:00-13:00" } },
+  { "id": "u_doc_2", "name": "Dr. Ayesha Malik", "specialization": "Orthopedics", "departmentId": "dept_orth", "fee": 3000, "contact": "+92 300 2222222", "hours": { "tue": "14:00-18:00", "thu": "14:00-18:00" } }
+]
