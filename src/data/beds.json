@@ -1,0 +1,7 @@
+[
+  { "id": "bed_c1_01", "wardId": "ward_c1", "number": 1, "status": "Available" },
+  { "id": "bed_c1_02", "wardId": "ward_c1", "number": 2, "status": "Occupied", "patientId": "u_pat_1" },
+  { "id": "bed_c1_03", "wardId": "ward_c1", "number": 3, "status": "Under maintenance" },
+  { "id": "bed_o1_01", "wardId": "ward_o1", "number": 1, "status": "Available" },
+  { "id": "bed_g1_01", "wardId": "ward_g1", "number": 1, "status": "Available" }
+]

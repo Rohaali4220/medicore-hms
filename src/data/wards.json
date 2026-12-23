@@ -1,0 +1,5 @@
+[
+  { "id": "ward_c1", "departmentId": "dept_card", "name": "Cardiology Ward A" },
+  { "id": "ward_o1", "departmentId": "dept_orth", "name": "Orthopedics Ward A" },
+  { "id": "ward_g1", "departmentId": "dept_gen",  "name": "General Ward A" }
+]

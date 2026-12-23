@@ -1,0 +1,4 @@
+[
+  { "id": "bill_1", "patientId": "u_pat_1", "items": [{ "label": "Consultation (Cardiology)", "amount": 2500 }], "total": 2500, "status": "Paid"    },
+  { "id": "bill_2", "patientId": "u_pat_2", "items": [{ "label": "Consultation (Orthopedics)", "amount": 3000 }], "total": 3000, "status": "Pending" }
+]

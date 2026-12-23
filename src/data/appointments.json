@@ -1,0 +1,4 @@
+[
+  { "id": "appt_1", "patientId": "u_pat_1", "doctorId": "u_doc_1", "date": "2026-12-24", "time": "09:30", "status": "Confirmed", "notes": "Follow-up ECG review" },
+  { "id": "appt_2", "patientId": "u_pat_2", "doctorId": "u_doc_2", "date": "2026-12-26", "time": "15:00", "status": "Pending",   "notes": "Knee pain consultation" }
+]

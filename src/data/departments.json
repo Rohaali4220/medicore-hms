@@ -1,0 +1,5 @@
+[
+  { "id": "dept_card", "name": "Cardiology" },
+  { "id": "dept_orth", "name": "Orthopedics" },
+  { "id": "dept_gen",  "name": "General Medicine" }
+]
