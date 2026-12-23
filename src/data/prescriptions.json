@@ -1,0 +1,3 @@
+[
+  { "id": "rx_seed_1", "patientId": "u_pat_1", "doctorId": "u_doc_1", "status": "Dispensed", "issuedAt": "2026-12-20T09:00:00Z", "items": [{ "name": "Atorvastatin 10 mg", "dosage": "1 tab nightly", "duration": "30 days", "notes": "After food" }] }
+]
