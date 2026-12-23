@@ -4,6 +4,12 @@ import RoleGuard from './components/auth/RoleGuard.jsx';
 import AdminLayout     from './portals/admin/AdminLayout.jsx';
 import AdminLogin      from './portals/admin/LoginPage.jsx';
 import AdminDashboard  from './portals/admin/Dashboard.jsx';
+import AuditLogView    from './portals/admin/AuditLogView.jsx';
+import DoctorsManagement    from './portals/admin/DoctorsManagement.jsx';
+import DepartmentsWards     from './portals/admin/DepartmentsWards.jsx';
+import PatientsOverview     from './portals/admin/PatientsOverview.jsx';
+import AppointmentsOversight from './portals/admin/AppointmentsOversight.jsx';
+import BillingRates         from './portals/admin/BillingRates.jsx';
 
 import DoctorLayout        from './portals/doctor/DoctorLayout.jsx';
 import DoctorLogin         from './portals/doctor/LoginPage.jsx';
@@ -15,7 +21,12 @@ import LabQueue   from './portals/lab/LabQueue.jsx';
 
 import PatientLayout        from './portals/patient/PatientLayout.jsx';
 import PatientLogin         from './portals/patient/LoginPage.jsx';
+import PatientRegister      from './portals/patient/RegisterPage.jsx';
+import DoctorsBrowse        from './portals/patient/DoctorsBrowse.jsx';
 import BookAppointment      from './portals/patient/BookAppointment.jsx';
+import MyAppointments       from './portals/patient/MyAppointments.jsx';
+import MyPrescriptions      from './portals/patient/MyPrescriptions.jsx';
+import MedicalHistory       from './portals/patient/MedicalHistory.jsx';
 import BillsPage            from './portals/patient/BillsPage.jsx';
 import NotificationsPage    from './portals/patient/NotificationsPage.jsx';
 import InsurancePage        from './portals/patient/InsurancePage.jsx';
@@ -54,8 +65,14 @@ export default function App() {
           <RoleGuard allow="admin" loginPath="/admin/login">
             <AdminLayout>
               <Routes>
-                <Route path="dashboard" element={<AdminDashboard />} />
-                <Route path="*" element={<Navigate to="dashboard" replace />} />
+                <Route path="dashboard"    element={<AdminDashboard />} />
+                <Route path="doctors"      element={<DoctorsManagement />} />
+                <Route path="departments"  element={<DepartmentsWards />} />
+                <Route path="patients"     element={<PatientsOverview />} />
+                <Route path="appointments" element={<AppointmentsOversight />} />
+                <Route path="billing"      element={<BillingRates />} />
+                <Route path="audit"        element={<AuditLogView />} />
+                <Route path="*"            element={<Navigate to="dashboard" replace />} />
               </Routes>
             </AdminLayout>
           </RoleGuard>
@@ -94,7 +111,8 @@ export default function App() {
       />
 
       {/* PATIENT — Safdar */}
-      <Route path="/patient/login" element={<PatientLogin />} />
+      <Route path="/patient/login"    element={<PatientLogin />} />
+      <Route path="/patient/register" element={<PatientRegister />} />
       <Route
         path="/patient/*"
         element={
@@ -102,7 +120,11 @@ export default function App() {
             <PatientLayout>
               <Routes>
                 <Route path="home"           element={<PatientHome />} />
+                <Route path="doctors"        element={<DoctorsBrowse />} />
                 <Route path="book"           element={<BookAppointment />} />
+                <Route path="appointments"   element={<MyAppointments />} />
+                <Route path="prescriptions"  element={<MyPrescriptions />} />
+                <Route path="history"        element={<MedicalHistory />} />
                 <Route path="bills"          element={<BillsPage />} />
                 <Route path="notifications"  element={<NotificationsPage />} />
                 <Route path="insurance"      element={<InsurancePage />} />
