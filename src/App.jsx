@@ -20,6 +20,9 @@ import BillsPage            from './portals/patient/BillsPage.jsx';
 import NotificationsPage    from './portals/patient/NotificationsPage.jsx';
 import InsurancePage        from './portals/patient/InsurancePage.jsx';
 
+import PharmacyLogin        from './portals/pharmacy/LoginPage.jsx';
+import DispenseQueue        from './portals/pharmacy/DispenseQueue.jsx';
+
 // Make sure the EventBus observers wake up at app boot.
 import './services/NotificationService.js';
 
@@ -103,8 +106,21 @@ export default function App() {
         }
       />
 
-      {/* Other portals — stubs until their owners commit */}
-      <Route path="/pharmacy/*"  element={<PortalStub name="Pharmacy"   owner="Abdullah Bhatti" />} />
+      {/* PHARMACY — Bhatti */}
+      <Route path="/pharmacy/login" element={<PharmacyLogin />} />
+      <Route
+        path="/pharmacy/*"
+        element={
+          <RoleGuard allow="pharmacy" loginPath="/pharmacy/login">
+            <Routes>
+              <Route path="queue" element={<DispenseQueue />} />
+              <Route path="*"     element={<Navigate to="queue" replace />} />
+            </Routes>
+          </RoleGuard>
+        }
+      />
+
+      {/* Other portals — stub */}
       <Route path="/frontdesk/*" element={<PortalStub name="Front Desk" owner="Roha Ali" />} />
     </Routes>
   );
