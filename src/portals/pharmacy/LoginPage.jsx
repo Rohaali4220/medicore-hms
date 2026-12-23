@@ -1,44 +1,15 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { SessionManager } from '../../services/SessionManager.js';
-import usersSeed from '../../data/users.json';
+import { Pill } from 'lucide-react';
+import PortalLogin from '../../components/PortalLogin.jsx';
 
-/** Pharmacy Login — FR-M1. Owner: Abdullah Bhatti. */
 export default function PharmacyLogin() {
-  const navigate = useNavigate();
-  const [username, setUsername] = useState('');
-  const [password, setPassword] = useState('');
-  const [error, setError] = useState(null);
-
-  function onSubmit(e) {
-    e.preventDefault();
-    setError(null);
-    const user = usersSeed.find(
-      (u) => u.role === 'pharmacy' && u.username === username.trim() && u.password === password
-    );
-    if (!user) { setError('Invalid pharmacy credentials.'); return; }
-    const { password: _, ...safe } = user;
-    SessionManager.signIn(safe);
-    navigate('/pharmacy/queue', { replace: true });
-  }
-
   return (
-    <main className="min-h-screen flex items-center justify-center bg-slate-50">
-      <form onSubmit={onSubmit} className="w-full max-w-sm bg-white p-8 rounded-xl shadow border border-slate-200">
-        <h1 className="text-2xl font-bold text-brand-700 mb-1">Pharmacy</h1>
-        <p className="text-sm text-slate-500 mb-6">Sign in to dispense prescriptions.</p>
-
-        <label className="block text-sm font-medium text-slate-700 mb-1">Username</label>
-        <input className="w-full mb-4 px-3 py-2 border border-slate-300 rounded-md focus:ring-2 focus:ring-brand-500 outline-none"
-          value={username} onChange={(e) => setUsername(e.target.value)} />
-
-        <label className="block text-sm font-medium text-slate-700 mb-1">Password</label>
-        <input type="password" className="w-full mb-4 px-3 py-2 border border-slate-300 rounded-md focus:ring-2 focus:ring-brand-500 outline-none"
-          value={password} onChange={(e) => setPassword(e.target.value)} />
-
-        {error && <p className="text-red-600 text-sm mb-3">{error}</p>}
-        <button type="submit" className="w-full py-2 bg-brand-600 text-white font-semibold rounded-md hover:bg-brand-700">Sign in</button>
-      </form>
-    </main>
+    <PortalLogin
+      portalName="Pharmacy"
+      role="pharmacy"
+      afterLoginPath="/pharmacy/queue"
+      accentFrom="from-amber-500" accentTo="to-orange-600"
+      icon={Pill}
+      hint="Dispense prescriptions after allergy, interaction and stock checks."
+    />
   );
 }
